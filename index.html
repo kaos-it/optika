@@ -2,9 +2,15 @@
 <html lang="az">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>OPTİKA.az — Eynək və Linza Elanları</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <meta name="theme-color" content="#ff4500">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
     <style>
         :root {
             --primary: #ff5a1f;
@@ -19,6 +25,7 @@
             --border: #e5e9f0;
             --shadow-sm: 0 2px 8px rgba(30, 38, 52, 0.05);
             --shadow-md: 0 8px 24px rgba(30, 38, 52, 0.09);
+            --header-gradient: linear-gradient(90deg, #ff4500 0%, #ff733b 45%, #ffad87 80%, #ffd4bf 100%);
         }
 
         * {
@@ -29,9 +36,29 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        html {
+            background: var(--header-gradient);
+            min-height: 100%;
+        }
+
         body {
             background-color: var(--bg-light);
             color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* iOS Safari status bar (saat/batareya) arxasını da eyni gradientlə örtür */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: env(safe-area-inset-top, 0px);
+            background: var(--header-gradient);
+            z-index: 101;
+            pointer-events: none;
         }
 
         .container {
@@ -42,8 +69,8 @@
 
         /* Əsas Navbar (Soldan sağa tünd narıncıdan açıq narıncıya keçid) */
         header {
-            background: linear-gradient(90deg, #ff4500 0%, #ff733b 45%, #ffad87 80%, #ffd4bf 100%);
-            padding: 14px 0;
+            background: var(--header-gradient);
+            padding: calc(14px + env(safe-area-inset-top, 0px)) 0 14px;
             position: sticky;
             top: 0;
             z-index: 100;
@@ -117,7 +144,7 @@
             border: none;
             background: transparent;
             padding: 0 12px;
-            font-size: 14px;
+            font-size: 16px;
             color: var(--text-dark);
             outline: none;
         }
@@ -129,7 +156,7 @@
             padding: 0 10px;
             color: var(--text-dark);
             background: #fafafa;
-            font-size: 13px;
+            font-size: 16px;
             font-weight: 500;
             outline: none;
             cursor: pointer;
@@ -261,8 +288,7 @@
         .cat-card {
             display: flex;
             flex-direction: column;
-            
-             background: #c56f4d60;
+            background: #c56f4d60;
             align-items: center;
             text-align: center;
             padding: 12px 6px;
@@ -326,7 +352,7 @@
             border-radius: 10px;
             border: 1px solid var(--border);
             background: var(--white);
-            font-size: 13px;
+            font-size: 16px;
             font-weight: 500;
             color: var(--text-dark);
             outline: none;
@@ -523,7 +549,7 @@
             padding: 11px 12px;
             border: 1.5px solid var(--border);
             border-radius: 10px;
-            font-size: 14px;
+            font-size: 16px;
             outline: none;
             transition: border-color 0.2s;
         }
@@ -660,7 +686,7 @@
 
         @media (max-width: 768px) {
             header {
-                padding: 10px 0 12px;
+                padding: calc(10px + env(safe-area-inset-top, 0px)) 0 12px;
             }
             .navbar {
                 display: grid;
@@ -697,12 +723,12 @@
             }
             .search-box input {
                 padding: 0 10px;
-                font-size: 13.5px;
+                font-size: 16px;
             }
             .search-box select {
                 padding: 0 7px;
-                font-size: 12px;
-                max-width: 106px;
+                font-size: 16px;
+                max-width: 125px;
             }
             .search-btn {
                 padding: 0 13px;
@@ -768,27 +794,7 @@
                 flex-direction: column;
             }
         }
-html, body {
-  margin: 0;
-  padding: 0;
-}
-
-header {
-  margin-top: 0;
-  padding-top: calc(12px + env(safe-area-inset-top)); /* 12px yerinə öz mövcud üst padding dəyərinizi saxlayın */
-  background: linear-gradient(90deg, #ff4500 0%, #ff733b 45%, #ffad87 80%, #ffd4bf 100%);
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
-}
-
-
     </style>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#ff5b1d">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
-
 </head>
 <body>
 
@@ -1143,18 +1149,6 @@ header {
             track.style.transform = `translate3d(${currentTranslateX}px, 0, 0)`;
         }
 
-        function pauseCategoriesFor4Seconds() {
-            clearTimeout(categoryPauseTimer);
-            categoryPauseTimer = setTimeout(() => {
-                lastFrameTime = performance.now();
-            }, 4000);
-        }
-
-        function isCategoryPaused() {
-            return isDraggingCategory || categoryPauseTimer !== null;
-        }
-
-        // 4 saniyəlik taymer bitəndə aktiv saymaq üçün köməkçi idarə
         function startFourSecondPause() {
             const track = document.getElementById('categoriesTrack');
             track.dataset.pausedUntil = String(Date.now() + 4000);
@@ -1183,7 +1177,6 @@ header {
                 applyCategoryTransform();
             });
 
-            // Toxunuşla (mobil) və siçanla sola-sağa sürüşdürmə
             const onDragStart = (clientX) => {
                 updateTrackBounds();
                 isDraggingCategory = true;
@@ -1206,7 +1199,6 @@ header {
             const onDragEnd = () => {
                 if (!isDraggingCategory) return;
                 isDraggingCategory = false;
-                // Sürüşdürmə bitəndən sonra da 4 saniyə dayansın
                 startFourSecondPause();
                 setTimeout(() => {
                     hasDraggedCategory = false;
@@ -1242,7 +1234,6 @@ header {
 
             window.addEventListener('mouseup', onDragEnd);
 
-            // Soldan sağa sonsuz dövr loop-u
             function animateLoop(now) {
                 if (lastFrameTime === null) {
                     lastFrameTime = now;

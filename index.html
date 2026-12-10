@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPTİKA.az — Eynək və Linza Elanları</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff4f00; /* Tap.az narıncısı */
+            --primary-hover: #e04500;
+            --bg-light: #f6f7fa;
+            --text-dark: #212c3a;
+            --text-gray: #8d94ad;
+            --white: #ffffff;
+            --green-btn: #7ed321;
+            --green-hover: #6ec018;
+            --border: #eaebf2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* Üst mini bar */
+        .top-bar {
+            background-color: #f1f2f6;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--text-gray);
+            padding: 6px 0;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            margin-right: 15px;
+            transition: 0.2s;
+        }
+
+        .top-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Əsas Navbar */
+        header {
+            background-color: var(--primary);
+            padding: 14px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo i {
+            font-size: 24px;
+        }
+
+        /* Axtarış qutusu */
+        .search-box {
+            display: flex;
+            flex: 1;
+            max-width: 580px;
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            height: 42px;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 0 15px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-box select {
+            border: none;
+            border-left: 1px solid var(--border);
+            padding: 0 12px;
+            color: var(--text-dark);
+            background: #fafafa;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .search-btn {
+            background: var(--white);
+            border: none;
+            padding: 0 18px;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        .search-btn:hover {
+            background: #f9f9f9;
+        }
+
+        /* Yeni elan düyməsi */
+        .add-btn {
+            background-color: var(--green-btn);
+            color: var(--white);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        }
+
+        .add-btn:hover {
+            background-color: var(--green-hover);
+        }
+
+        /* Kateqoriyalar Paneli */
+        .categories-section {
+            background: var(--white);
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+        }
+
+        .cat-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 12px 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .cat-card:hover, .cat-card.active {
+            background-color: #fff5f0;
+            border-color: #ffd5c2;
+        }
+
+        .cat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: #f6f7fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: var(--primary);
+            margin-bottom: 8px;
+            transition: 0.2s;
+        }
+
+        .cat-card.active .cat-icon {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .cat-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Filtrlər və Başlıq */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 24px 0 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-gray);
+            letter-spacing: 0.5px;
+        }
+
+        .sort-select {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            font-size: 14px;
+            color: var(--text-dark);
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* Elanlar Grid */
+        .ads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+            gap: 18px;
+            margin-bottom: 50px;
+        }
+
+        .ad-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ad-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.09);
+        }
+
+        .ad-img-wrap {
+            position: relative;
+            width: 100%;
+            height: 190px;
+            background: #eee;
+        }
+
+        .ad-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .vip-badge {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: var(--primary);
+            color: white;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 7px;
+            border-radius: 4px;
+        }
+
+        .fav-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.85);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ccc;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .fav-btn.liked {
+            color: #ff2a55;
+        }
+
+        .ad-body {
+            padding: 12px 14px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .ad-price {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .ad-title {
+            font-size: 15px;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .ad-meta {
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-top: 8px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+            padding: 24px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            font-size: 24px;
+            color: var(--text-gray);
+            cursor: pointer;
+            border: none;
+            background: rgba(255,255,255,0.9);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal h2 {
+            margin-bottom: 18px;
+            font-size: 20px;
+            color: var(--text-dark);
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        /* Detal Modalı Düymələr */
+        .detail-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .detail-price {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .detail-phone, .detail-order-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            transition: 0.2s;
+        }
+
+        .detail-phone {
+            background: #25d366;
+            color: white;
+        }
+
+        .detail-phone:hover {
+            background: #20bd5a;
+        }
+
+        .detail-order-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .detail-order-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        /* Sifariş xülasə qutusu */
+        .order-summary-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f6f7fa;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .order-summary-box img {
+            width: 60px;
+            height: 60px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+
+        footer {
+            background: var(--white);
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .search-box {
+                order: 3;
+                max-width: 100%;
+                width: 100%;
+            }
+            .detail-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+
+    <!-- Navbar (OPTİKA yazısı ilə) -->
+    <header>
+        <div class="container navbar">
+            <a href="#" class="logo" onclick="resetFilters()">
+                <i class="fa-solid fa-glasses"></i> OPTİKA
+            </a>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Eynək, brend və ya model axtar (məs: Ray-Ban)...">
+                <select id="cityFilter">
+                    <option value="all">Bütün şəhərlər</option>
+                    <option value="Bakı">Bakı</option>
+                    <option value="Gəncə">Gəncə</option>
+                    <option value="Sumqayıt">Sumqayıt</option>
+                    <option value="Lənkəran">Lənkəran</option>
+                    <option value="Masallı">Masallı</option>
+                </select>
+                <button class="search-btn" onclick="applyFilters()">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+            <button class="add-btn" onclick="openAddModal()">
+                <i class="fa-solid fa-circle-plus"></i> Yeni elan
+            </button>
+        </div>
+    </header>
+
+        <!-- Üst Məlumat Zolağı -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-links">
+                <a href="#">Dəstək: (012) 555-00-00</a>
+                <a href="#">Yardım</a>
+                <a href="#">Mağazalar</a>
+            </div>
+            <div>
+                <a href="#" id="showFavoritesBtn" style="color: #212c3a; text-decoration: none; font-weight: 600;">
+                    <i class="fa-solid fa-heart" style="color: #ff2a55;"></i> Seçilmişlər (<span id="favCount">0</span>)
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kateqoriyalar -->
+    <section class="categories-section">
+        <div class="container">
+            <div class="categories-grid">
+                <div class="cat-card active" data-cat="all" onclick="selectCategory('all', this)">
+                    <div class="cat-icon"><i class="fa-solid fa-border-all"></i></div>
+                    <span class="cat-name">Bütün elanlar</span>
+                </div>
+                <div class="cat-card" data-cat="Gün eynəkləri" onclick="selectCategory('Gün eynəkləri', this)">
+                    <div class="cat-icon"><i class="fa-solid fa-sun"></i></div>
+                    <span class="cat-name">Gün eynəkləri</span>
+                </div>
+                <div class="cat-card" data-cat="Optik çərçivələr" onclick="selectCategory('Optik çərçivələr', this)">
+                    <div class="cat-icon"><i class="fa-solid fa-glasses"></i></div>
+                    <span class="cat-name">Optik çərçivələr</span>
+                </div>
+                <div class="cat-card" data-cat="Kontakt linzalar" onclick="selectCategory('Kontakt linzalar', this)">
+                    <div class="cat-icon"><i class="fa-solid fa-eye"></i></div>
+                    <span class="cat-name">Kontakt linzalar</span>
+                </div>
+                <div class="cat-card" data-cat="Kompüter eynəkləri" onclick="selectCategory('Kompüter eynəkləri', this)">
+                    <div class="cat-icon"><i class="fa-solid fa-desktop"></i></div>
+                    <span class="cat-name">Kompüter eynəkləri</span>
+                </div>
+                <div class="cat-card" data-cat="Uşaq eynəkləri" onclick="selectCategory('Uşaq eynəkləri', this)">
+                    <div class="cat-icon"><i class="fa-solid fa-child"></i></div>
+                    <span class="cat-name">Uşaq eynəkləri</span>
+                </div>
+                <div class="cat-card" data-cat="Aksesuarlar" onclick="selectCategory('Aksesuarlar', this)">
+                    <div class="cat-icon"><i class="fa-solid fa-box-open"></i></div>
+                    <span class="cat-name">Qablar və Spreylər</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Əsas Elanlar Bölməsi -->
+    <main class="container">
+        <div class="section-header">
+            <h1 class="section-title" id="listHeading">VIP VƏ SON ELANLAR</h1>
+            <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+                <option value="newest">Tarixə görə (Əvvəlcə yeni)</option>
+                <option value="price-asc">Əvvəlcə ucuz</option>
+                <option value="price-desc">Əvvəlcə bahalı</option>
+            </select>
+        </div>
+
+        <div class="ads-grid" id="adsContainer">
+            <!-- Elanlar JavaScript vasitəsilə bura yüklənəcək -->
+        </div>
+    </main>
+
+    <!-- Yeni Elan Yerləşdirmə Modalı -->
+    <div class="modal" id="addModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('addModal')">&times;</button>
+            <h2>Yeni eynək elanı yerləşdir</h2>
+            <form id="newAdForm">
+                <div class="form-group">
+                    <label>Elanın adı *</label>
+                    <input type="text" id="adTitle" required placeholder="Məs: Ray-Ban Aviator Orijinal">
+                </div>
+                <div class="form-group">
+                    <label>Kateqoriya *</label>
+                    <select id="adCategory" required>
+                        <option value="Gün eynəkləri">Gün eynəkləri</option>
+                        <option value="Optik çərçivələr">Optik çərçivələr</option>
+                        <option value="Kontakt linzalar">Kontakt linzalar</option>
+                        <option value="Kompüter eynəkləri">Kompüter eynəkləri</option>
+                        <option value="Uşaq eynəkləri">Uşaq eynəkləri</option>
+                        <option value="Aksesuarlar">Qablar və Spreylər</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Qiymət (AZN) *</label>
+                    <input type="number" id="adPrice" required min="1" placeholder="Məs: 85">
+                </div>
+                <div class="form-group">
+                    <label>Şəhər *</label>
+                    <select id="adCity" required>
+                        <option value="Bakı">Bakı</option>
+                        <option value="Gəncə">Gəncə</option>
+                        <option value="Sumqayıt">Sumqayıt</option>
+                        <option value="Lənkəran">Lənkəran</option>
+                        <option value="Masallı">Masallı</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Şəkil URL (İstəyə bağlı)</label>
+                    <input type="url" id="adImage" placeholder="https://example.com/eynek.jpg">
+                </div>
+                <div class="form-group">
+                    <label>Əlaqə nömrəsi *</label>
+                    <input type="tel" id="adPhone" required placeholder="050 123 45 67">
+                </div>
+                <div class="form-group">
+                    <label>Ətraflı məlumat</label>
+                    <textarea id="adDesc" rows="3" placeholder="Eynəyin vəziyyəti, şüşə növü, qutusu haqqında..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Elanı dərc et</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Elan Detalları Modalı -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content" id="detailContent">
+            <!-- JS ilə doldurulacaq -->
+        </div>
+    </div>
+
+    <!-- Sifariş Et Modalı -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('orderModal')">&times;</button>
+            <h2>Məhsulu Sifariş Et</h2>
+            
+            <div class="order-summary-box" id="orderProductSummary">
+                <!-- Seçilmiş məhsulun məlumatı -->
+            </div>
+
+            <form id="orderForm">
+                <div class="form-group">
+                    <label>Adınız və Soyadınız *</label>
+                    <input type="text" id="orderCustomerName" required placeholder="Məs: Əli Məmmədov">
+                </div>
+                <div class="form-group">
+                    <label>Əlaqə nömrəniz *</label>
+                    <input type="tel" id="orderCustomerPhone" required placeholder="050 123 45 67">
+                </div>
+                <div class="form-group">
+                    <label>Çatdırılma ünvanı *</label>
+                    <input type="text" id="orderAddress" required placeholder="Şəhər, küçə və ya metro stansiyası">
+                </div>
+                <div class="form-group">
+                    <label>Əlavə qeyd (İstəyə bağlı)</label>
+                    <textarea id="orderNote" rows="2" placeholder="Məs: Rəng seçimi və ya çatdırılma saatı..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fa-solid fa-check-circle"></i> Sifarişi Təsdiqlə
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 OPTİKA — Azərbaycanda Eynək və Optik Məhsulların Alqı-Satqı Platforması.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Başlanğıc nümunə elanlar
+        const defaultAds = [
+            {
+                id: 1,
+                title: "Ray-Ban Aviator Classic Polarized",
+                category: "Gün eynəkləri",
+                price: 165,
+                city: "Bakı",
+                date: "Bu gün, 14:20",
+                vip: true,
+                image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=600&q=80",
+                phone: "+994 50 312 44 55",
+                desc: "Tam orijinal İtaliya istehsalı Ray-Ban Aviator. Polarizasiya şüşəli, pasportu və dəri qabı üstündə verilir."
+            },
+            {
+                id: 2,
+                title: "Titan Optik Çərçivə (Yüngül və Elastik)",
+                category: "Optik çərçivələr",
+                price: 55,
+                city: "Bakı",
+                date: "Bu gün, 12:05",
+                vip: true,
+                image: "https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=600&q=80",
+                phone: "+994 55 789 10 20",
+                desc: "Çox yüngül titan materialdan hazırlanmış optik çərçivə. İstənilən dərəcəli şüşə salmaq mümkündür."
+            },
+            {
+                id: 3,
+                title: "Blue-Cut Kompüter və Telefon Eynəyi",
+                category: "Kompüter eynəkləri",
+                price: 35,
+                city: "Sumqayıt",
+                date: "Dünən, 19:40",
+                vip: false,
+                image: "https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=600&q=80",
+                phone: "+994 70 444 33 22",
+                desc: "Mavi işıqdan qoruyan xüsusi örtüklü kompüter eynəyi. Göz yorğunluğunu və quruluğunu aradan qaldırır."
+            },
+            {
+                id: 4,
+                title: "Acuvue Oasys Kontakt Linzalar (6 ədəd)",
+                category: "Kontakt linzalar",
+                price: 48,
+                city: "Bakı",
+                date: "Dünən, 16:15",
+                vip: true,
+                image: "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=600&q=80",
+                phone: "+994 51 600 70 80",
+                desc: "Bütün mənfi və müsbət dərəcələr mövcuddur. Nəmləndirici tərkibli aylıq kontakt linzalar."
+            },
+            {
+                id: 5,
+                title: "Prada Qadın Gün Eynəyi (Yeni kolleksiya)",
+                category: "Gün eynəkləri",
+                price: 210,
+                city: "Gəncə",
+                date: "09.12.2026",
+                vip: false,
+                image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80",
+                phone: "+994 50 999 88 77",
+                desc: "UV400 qoruyuculu zərif qadın gün eynəyi. Qutusu və təmizləmə dəsmalı ilə birlikdə."
+            },
+            {
+                id: 6,
+                title: "Uşaqlar üçün Silikon Optik Eynək",
+                category: "Uşaq eynəkləri",
+                price: 30,
+                city: "Lənkəran",
+                date: "08.12.2026",
+                vip: false,
+                image: "https://images.unsplash.com/photo-1509695507497-903c140c43b0?auto=format&fit=crop&w=600&q=80",
+                phone: "+994 55 321 65 98",
+                desc: "Qırılmayan və əyilən yumşaq silikon çərçivə. 4-10 yaş arası uşaqlar üçün idealdır."
+            },
+            {
+                id: 7,
+                title: "Anti-Fog Şüşə Təmizləyici Sprey + Dəsmal",
+                category: "Aksesuarlar",
+                price: 12,
+                city: "Masallı",
+                date: "07.12.2026",
+                vip: false,
+                image: "https://images.unsplash.com/photo-1589782182703-2aaa69037b5b?auto=format&fit=crop&w=600&q=80",
+                phone: "+994 77 512 34 56",
+                desc: "Eynək şüşələrinin buğlanmasının qarşısını alan sprey və mikrofiber dəsmal dəsti."
+            },
+            {
+                id: 8,
+                title: "Retro Dairəvi Metal Çərçivə",
+                category: "Optik çərçivələr",
+                price: 45,
+                city: "Bakı",
+                date: "06.12.2026",
+                vip: false,
+                image: "https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=600&q=80",
+                phone: "+994 50 222 11 00",
+                desc: "Klassik tərz sevənlər üçün nazik metal çərçivə. Həm kişi, həm qadın istifadəsinə uyğundur."
+            }
+        ];
+
+        let ads = JSON.parse(localStorage.getItem('optika_ads')) || defaultAds;
+        let favorites = JSON.parse(localStorage.getItem('optika_favs')) || [];
+        let currentCategory = 'all';
+        let showingOnlyFavs = false;
+        let selectedAdForOrder = null;
+
+        const adsContainer = document.getElementById('adsContainer');
+        const favCountEl = document.getElementById('favCount');
+
+        // Elanları ekrana çıxaran funksiya
+        function renderAds(list) {
+            adsContainer.innerHTML = '';
+            favCountEl.textContent = favorites.length;
+
+            if (list.length === 0) {
+                adsContainer.innerHTML = `<p style="grid-column: 1/-1; text-align:center; padding: 40px; color: #8d94ad;">Axtarışınıza uyğun elan tapılmadı.</p>`;
+                return;
+            }
+
+            list.forEach(ad => {
+                const isLiked = favorites.includes(ad.id);
+                const card = document.createElement('div');
+                card.className = 'ad-card';
+                card.innerHTML = `
+                    <div class="ad-img-wrap" onclick="openDetailModal(${ad.id})">
+                        <img src="${ad.image}" alt="${ad.title}" onerror="this.src='https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=600&q=80'">
+                        ${ad.vip ? '<span class="vip-badge">VIP</span>' : ''}
+                    </div>
+                    <button class="fav-btn ${isLiked ? 'liked' : ''}" onclick="toggleFav(event, ${ad.id})" title="Seçilmişlərə əlavə et">
+                        <i class="fa-solid fa-heart"></i>
+                    </button>
+                    <div class="ad-body" onclick="openDetailModal(${ad.id})">
+                        <div>
+                            <div class="ad-price">${ad.price} AZN</div>
+                            <div class="ad-title">${ad.title}</div>
+                        </div>
+                        <div class="ad-meta">${ad.city}, ${ad.date}</div>
+                    </div>
+                `;
+                adsContainer.appendChild(card);
+            });
+        }
+
+        // Kateqoriya seçimi
+        function selectCategory(cat, el) {
+            showingOnlyFavs = false;
+            currentCategory = cat;
+            document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('listHeading').textContent = cat === 'all' ? 'VIP VƏ SON ELANLAR' : cat.toUpperCase();
+            applyFilters();
+        }
+
+        // Axtarış, Şəhər və Sıralama filtrləri
+        function applyFilters() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const city = document.getElementById('cityFilter').value;
+            const sort = document.getElementById('sortSelect').value;
+
+            let filtered = ads.filter(ad => {
+                const matchCat = currentCategory === 'all' || ad.category === currentCategory;
+                const matchCity = city === 'all' || ad.city === city;
+                const matchQuery = ad.title.toLowerCase().includes(query) || ad.desc.toLowerCase().includes(query);
+                const matchFav = !showingOnlyFavs || favorites.includes(ad.id);
+                return matchCat && matchCity && matchQuery && matchFav;
+            });
+
+            if (sort === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sort === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else {
+                filtered.sort((a, b) => b.id - a.id);
+            }
+
+            renderAds(filtered);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', applyFilters);
+        document.getElementById('cityFilter').addEventListener('change', applyFilters);
+
+        // Seçilmişlər
+        function toggleFav(e, id) {
+            e.stopPropagation();
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(item => item !== id);
+            } else {
+                favorites.push(id);
+            }
+            localStorage.setItem('optika_favs', JSON.stringify(favorites));
+            applyFilters();
+        }
+
+        document.getElementById('showFavoritesBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            showingOnlyFavs = !showingOnlyFavs;
+            document.getElementById('listHeading').textContent = showingOnlyFavs ? 'SEÇİLMİŞ ELANLAR' : 'VIP VƏ SON ELANLAR';
+            applyFilters();
+        });
+
+        function resetFilters() {
+            showingOnlyFavs = false;
+            currentCategory = 'all';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('cityFilter').value = 'all';
+            document.getElementById('sortSelect').value = 'newest';
+            document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+            document.querySelector('.cat-card[data-cat="all"]').classList.add('active');
+            document.getElementById('listHeading').textContent = 'VIP VƏ SON ELANLAR';
+            applyFilters();
+        }
+
+        // Modal açma/bağlama
+        function openAddModal() {
+            document.getElementById('addModal').classList.add('open');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+
+        // Yeni elan əlavə etmə
+        document.getElementById('newAdForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const defaultImg = "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=600&q=80";
+            const imgVal = document.getElementById('adImage').value.trim();
+
+            const newAd = {
+                id: Date.now(),
+                title: document.getElementById('adTitle').value.trim(),
+                category: document.getElementById('adCategory').value,
+                price: Number(document.getElementById('adPrice').value),
+                city: document.getElementById('adCity').value,
+                date: "İndicə",
+                vip: false,
+                image: imgVal || defaultImg,
+                phone: document.getElementById('adPhone').value.trim(),
+                desc: document.getElementById('adDesc').value.trim() || "Əlavə məlumat qeyd edilməyib."
+            };
+
+            ads.unshift(newAd);
+            localStorage.setItem('optika_ads', JSON.stringify(ads));
+            this.reset();
+            closeModal('addModal');
+            resetFilters();
+        });
+
+        // Elan detalları modalı (Zəng et + Sifariş et düymələri ilə)
+        function openDetailModal(id) {
+            const ad = ads.find(item => item.id === id);
+            if (!ad) return;
+
+            const detailContent = document.getElementById('detailContent');
+            detailContent.innerHTML = `
+                <button class="close-modal" onclick="closeModal('detailModal')">&times;</button>
+                <img src="${ad.image}" class="detail-img" alt="${ad.title}">
+                <div class="detail-price">${ad.price} AZN</div>
+                <h2 style="margin-bottom: 8px;">${ad.title}</h2>
+                <p style="font-size: 13px; color: #8d94ad; margin-bottom: 14px;">
+                    <i class="fa-solid fa-location-dot"></i> ${ad.city} &bull; ${ad.category} &bull; ${ad.date}
+                </p>
+                <p style="font-size: 15px; line-height: 1.5; color: #212c3a; background: #f6f7fa; padding: 12px; border-radius: 8px;">
+                    ${ad.desc}
+                </p>
+                <div class="detail-actions">
+                    <a href="tel:${ad.phone}" class="detail-phone">
+                        <i class="fa-solid fa-phone"></i> Zəng et
+                    </a>
+                    <button class="detail-order-btn" onclick="openOrderModal(${ad.id})">
+                        <i class="fa-solid fa-cart-shopping"></i> Sifariş et
+                    </button>
+                </div>
+            `;
+            document.getElementById('detailModal').classList.add('open');
+        }
+
+        // Sifariş modalını aç
+        function openOrderModal(id) {
+            const ad = ads.find(item => item.id === id);
+            if (!ad) return;
+
+            selectedAdForOrder = ad;
+            closeModal('detailModal');
+
+            document.getElementById('orderProductSummary').innerHTML = `
+                <img src="${ad.image}" alt="${ad.title}">
+                <div>
+                    <div style="font-weight: 700; font-size: 14px; color: #212c3a;">${ad.title}</div>
+                    <div style="font-weight: 800; font-size: 16px; color: #ff4f00; margin-top: 2px;">${ad.price} AZN</div>
+                </div>
+            `;
+            document.getElementById('orderModal').classList.add('open');
+        }
+
+        // Sifariş formasının təsdiqlənməsi
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (!selectedAdForOrder) return;
+
+            const name = document.getElementById('orderCustomerName').value.trim();
+            const phone = document.getElementById('orderCustomerPhone').value.trim();
+            const address = document.getElementById('orderAddress').value.trim();
+            const note = document.getElementById('orderNote').value.trim();
+
+            alert(`Təşəkkürlər, ${name}!\n\n"${selectedAdForOrder.title}" (${selectedAdForOrder.price} AZN) üçün sifarişiniz qəbul edildi.\nSatıcı (${selectedAdForOrder.phone}) tezliklə sizinlə əlaqə saxlayacaq.`);
+
+            // İstəyə bağlı WhatsApp mesajı yaratmaq üçün nömrəni təmizləyirik
+            const cleanSellerPhone = selectedAdForOrder.phone.replace(/[^0-9]/g, '');
+            const waText = encodeURIComponent(
+                `Salam! OPTİKA saytından sifariş vermək istəyirəm:\n` +
+                `Məhsul: ${selectedAdForOrder.title}\n` +
+                `Qiymət: ${selectedAdForOrder.price} AZN\n` +
+                `Ad: ${name}\n` +
+                `Telefon: ${phone}\n` +
+                `Ünvan: ${address}` +
+                (note ? `\nQeyd: ${note}` : '')
+            );
+
+            this.reset();
+            closeModal('orderModal');
+
+            if (confirm("Sifariş məlumatlarını birbaşa satıcının WhatsApp-ına göndərmək istəyirsiniz?")) {
+                window.open(`https://wa.me/${cleanSellerPhone}?text=${waText}`, '_blank');
+            }
+        });
+
+        // Kənara klikləyəndə modalı bağla
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('open');
+            }
+        }
+
+        // İlk yüklənmə
+        applyFilters();
+    </script>
+</body>
+</html>

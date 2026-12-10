@@ -96,20 +96,22 @@
         }
 
         /* Axtarış qutusu */
-        .search-box {
-            display: flex;
-            align-items: stretch;
-            flex: 1;
-            min-width: 260px;
-            max-width: 580px;
-            background: #ffffff;
-            border: 1.5px solid rgba(255, 255, 255, 0.85);
-            border-radius: 12px;
-            overflow: hidden;
-            height: 44px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
+/* Axtarış qutusu */
+.search-box {
+    display: flex;
+    align-items: stretch;
+    flex: 1;
+    min-width: 260px;
+    max-width: 580px;
+    margin-top: 9px; /* yuxarıdan boşluğu buradan artıra bilərsən, məsələn 6px-10px */
+    background: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    overflow: hidden;
+    height: 44px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
 
         .search-box:focus-within {
             border-color: var(--primary);
@@ -160,7 +162,7 @@
         /* Yeni elan düyməsi */
         .add-btn {
             flex-shrink: 0;
-            background: linear-gradient(135deg, #22c55e, #16a34a);
+            background: linear-gradient(135deg, #ff4500, #a75f01);
             color: var(--white);
             border: none;
             padding: 11px 16px;

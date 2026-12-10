@@ -7,15 +7,18 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #ff4f00; /* Tap.az narıncısı */
-            --primary-hover: #e04500;
-            --bg-light: #f6f7fa;
-            --text-dark: #212c3a;
-            --text-gray: #8d94ad;
+            --primary: #ff5a1f;
+            --primary-soft: #fff2ed;
+            --primary-hover: #e04810;
+            --bg-light: #f4f6f9;
+            --text-dark: #1e2634;
+            --text-gray: #7c859d;
             --white: #ffffff;
-            --green-btn: #7ed321;
-            --green-hover: #6ec018;
-            --border: #eaebf2;
+            --green-btn: #16a34a;
+            --green-hover: #15803d;
+            --border: #e5e9f0;
+            --shadow-sm: 0 2px 8px rgba(30, 38, 52, 0.05);
+            --shadow-md: 0 8px 24px rgba(30, 38, 52, 0.09);
         }
 
         * {
@@ -23,6 +26,7 @@
             padding: 0;
             box-sizing: border-box;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -30,175 +34,258 @@
             color: var(--text-dark);
         }
 
-        /* Üst mini bar */
-        .top-bar {
-            background-color: #f1f2f6;
-            border-bottom: 1px solid var(--border);
-            font-size: 13px;
-            color: var(--text-gray);
-            padding: 6px 0;
-        }
-
         .container {
-            max-width: 1140px;
+            max-width: 1160px;
             margin: 0 auto;
-            padding: 0 15px;
+            padding: 0 16px;
         }
 
-        .top-bar-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .top-links a {
-            color: var(--text-gray);
-            text-decoration: none;
-            margin-right: 15px;
-            transition: 0.2s;
-        }
-
-        .top-links a:hover {
-            color: var(--primary);
-        }
-
-        /* Əsas Navbar */
+        /* Əsas Navbar (Soldan sağa tünd narıncıdan açıq narıncıya keçid) */
         header {
-            background-color: var(--primary);
+            background: linear-gradient(90deg, #ff4500 0%, #ff733b 45%, #ffad87 80%, #ffd4bf 100%);
             padding: 14px 0;
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border-bottom: 1px solid rgba(255, 69, 0, 0.16);
+            box-shadow: 0 4px 20px rgba(255, 69, 0, 0.12);
         }
 
         .navbar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 15px;
+            gap: 14px;
             flex-wrap: wrap;
         }
 
         .logo {
-            font-size: 28px;
+            font-size: 25px;
             font-weight: 900;
-            color: var(--white);
+            color: #ffffff;
             text-decoration: none;
-            letter-spacing: 1px;
+            letter-spacing: 0.6px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            flex-shrink: 0;
         }
 
-        .logo i {
-            font-size: 24px;
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: #ffffff;
+            color: #ff4500;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        .logo span {
+            color: #ffe6d9;
         }
 
         /* Axtarış qutusu */
         .search-box {
             display: flex;
+            align-items: stretch;
             flex: 1;
+            min-width: 260px;
             max-width: 580px;
-            background: var(--white);
-            border-radius: 8px;
+            background: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            border-radius: 12px;
             overflow: hidden;
-            height: 42px;
+            height: 44px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45);
         }
 
         .search-box input {
-            flex: 1;
+            flex: 1 1 auto;
+            width: 100%;
+            min-width: 0;
             border: none;
-            padding: 0 15px;
-            font-size: 15px;
+            background: transparent;
+            padding: 0 12px;
+            font-size: 14px;
+            color: var(--text-dark);
             outline: none;
         }
 
         .search-box select {
+            flex: 0 0 auto;
             border: none;
             border-left: 1px solid var(--border);
-            padding: 0 12px;
+            padding: 0 10px;
             color: var(--text-dark);
             background: #fafafa;
+            font-size: 13px;
+            font-weight: 500;
             outline: none;
             cursor: pointer;
         }
 
         .search-btn {
-            background: var(--white);
+            flex: 0 0 auto;
+            background: var(--primary);
             border: none;
-            padding: 0 18px;
-            color: var(--primary);
+            padding: 0 16px;
+            color: var(--white);
             font-weight: 600;
             cursor: pointer;
-            font-size: 16px;
+            font-size: 15px;
             transition: 0.2s;
         }
 
         .search-btn:hover {
-            background: #f9f9f9;
+            background: var(--primary-hover);
         }
 
         /* Yeni elan düyməsi */
         .add-btn {
-            background-color: var(--green-btn);
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
             color: var(--white);
             border: none;
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-size: 15px;
+            padding: 11px 16px;
+            border-radius: 12px;
+            font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 8px;
-            transition: 0.2s;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+            gap: 7px;
+            transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+            white-space: nowrap;
         }
 
         .add-btn:hover {
-            background-color: var(--green-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(22, 163, 74, 0.32);
+        }
+
+        /* Üst Məlumat Zolağı (Header-dən sonra) */
+        .top-bar {
+            background-color: #fafbfc;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--text-gray);
+            padding: 8px 0;
+        }
+
+        .top-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .top-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .top-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .top-links a:hover {
+            color: var(--primary);
+        }
+
+        .fav-header-link {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--white);
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .fav-header-link:hover {
+            border-color: #ff2a55;
+            background: #fff5f7;
         }
 
         /* Kateqoriyalar Paneli */
         .categories-section {
             background: var(--white);
-            padding: 20px 0;
+            padding: 18px 0;
             border-bottom: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .categories-marquee {
+            width: 100%;
+            overflow: hidden;
+            touch-action: pan-y;
+            user-select: none;
         }
 
         .categories-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            will-change: transform;
+        }
+
+        /* Desktop-da klonları gizlət */
+        .cat-card.clone {
+            display: none;
         }
 
         .cat-card {
             display: flex;
             flex-direction: column;
+            
+             background: #c56f4d60;
             align-items: center;
             text-align: center;
-            padding: 12px 8px;
-            border-radius: 10px;
+            padding: 12px 6px;
+            border-radius: 14px;
             cursor: pointer;
-            transition: 0.2s;
-            border: 1px solid transparent;
+            transition: background-color 0.2s, border-color 0.2s;
+            border: 1.5px solid transparent;
         }
 
         .cat-card:hover, .cat-card.active {
-            background-color: #fff5f0;
-            border-color: #ffd5c2;
+            background-color: var(--primary-soft);
+            border-color: rgba(255, 90, 31, 0.25);
         }
 
         .cat-icon {
-            width: 52px;
-            height: 52px;
+            width: 50px;
+            height: 50px;
             border-radius: 14px;
-            background: #f6f7fa;
+            background: #f4f6f9;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 22px;
+            font-size: 20px;
             color: var(--primary);
             margin-bottom: 8px;
             transition: 0.2s;
@@ -207,12 +294,14 @@
         .cat-card.active .cat-icon {
             background: var(--primary);
             color: var(--white);
+            box-shadow: 0 4px 12px rgba(255, 90, 31, 0.28);
         }
 
         .cat-name {
             font-size: 13px;
             font-weight: 600;
             color: var(--text-dark);
+            line-height: 1.25;
         }
 
         /* Filtrlər və Başlıq */
@@ -220,25 +309,25 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin: 24px 0 16px;
-            flex-wrap: wrap;
-            gap: 10px;
+            margin: 22px 0 16px;
+            gap: 12px;
         }
 
         .section-title {
-            font-size: 18px;
-            font-weight: 700;
+            font-size: 17px;
+            font-weight: 800;
             text-transform: uppercase;
-            color: var(--text-gray);
-            letter-spacing: 0.5px;
+            color: var(--text-dark);
+            letter-spacing: 0.4px;
         }
 
         .sort-select {
-            padding: 8px 12px;
-            border-radius: 8px;
+            padding: 9px 14px;
+            border-radius: 10px;
             border: 1px solid var(--border);
             background: var(--white);
-            font-size: 14px;
+            font-size: 13px;
+            font-weight: 500;
             color: var(--text-dark);
             outline: none;
             cursor: pointer;
@@ -254,9 +343,10 @@
 
         .ad-card {
             background: var(--white);
-            border-radius: 10px;
+            border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
             transition: transform 0.2s, box-shadow 0.2s;
             cursor: pointer;
             position: relative;
@@ -265,15 +355,15 @@
         }
 
         .ad-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.09);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
         }
 
         .ad-img-wrap {
             position: relative;
             width: 100%;
-            height: 190px;
-            background: #eee;
+            height: 195px;
+            background: #eef1f6;
         }
 
         .ad-img-wrap img {
@@ -284,32 +374,38 @@
 
         .vip-badge {
             position: absolute;
-            bottom: 8px;
-            right: 8px;
-            background: var(--primary);
+            bottom: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, #ff6b35, #ff4500);
             color: white;
             font-size: 11px;
             font-weight: 800;
-            padding: 3px 7px;
-            border-radius: 4px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
         }
 
         .fav-btn {
             position: absolute;
             top: 10px;
             right: 10px;
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.92);
             border: none;
-            width: 32px;
-            height: 32px;
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #ccc;
+            color: #b8c0d4;
             font-size: 16px;
             cursor: pointer;
-            transition: 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.15s, color 0.2s;
+        }
+
+        .fav-btn:hover {
+            transform: scale(1.08);
         }
 
         .fav-btn.liked {
@@ -317,7 +413,7 @@
         }
 
         .ad-body {
-            padding: 12px 14px;
+            padding: 14px;
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -325,17 +421,18 @@
         }
 
         .ad-price {
-            font-size: 18px;
+            font-size: 19px;
             font-weight: 800;
             color: var(--text-dark);
-            margin-bottom: 4px;
+            margin-bottom: 5px;
         }
 
         .ad-title {
-            font-size: 15px;
-            color: var(--text-dark);
+            font-size: 14.5px;
+            font-weight: 500;
+            color: #334155;
             margin-bottom: 8px;
-            line-height: 1.3;
+            line-height: 1.35;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -345,7 +442,7 @@
         .ad-meta {
             font-size: 12px;
             color: var(--text-gray);
-            margin-top: 8px;
+            margin-top: 6px;
         }
 
         /* Modal */
@@ -353,11 +450,12 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.55);
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(3px);
             z-index: 999;
             align-items: center;
             justify-content: center;
-            padding: 15px;
+            padding: 14px;
         }
 
         .modal.open {
@@ -366,42 +464,46 @@
 
         .modal-content {
             background: var(--white);
-            border-radius: 12px;
+            border-radius: 16px;
             width: 100%;
             max-width: 500px;
-            padding: 24px;
+            padding: 22px;
             position: relative;
-            max-height: 90vh;
+            max-height: 92vh;
             overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
             animation: fadeIn 0.2s ease;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.96); }
-            to { opacity: 1; transform: scale(1); }
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .close-modal {
             position: absolute;
             top: 14px;
-            right: 16px;
-            font-size: 24px;
-            color: var(--text-gray);
+            right: 14px;
+            font-size: 22px;
+            color: var(--text-dark);
             cursor: pointer;
             border: none;
-            background: rgba(255,255,255,0.9);
-            width: 32px;
-            height: 32px;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            width: 34px;
+            height: 34px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
+            z-index: 2;
         }
 
         .modal h2 {
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             font-size: 20px;
             color: var(--text-dark);
+            padding-right: 32px;
         }
 
         .form-group {
@@ -418,11 +520,12 @@
 
         .form-group input, .form-group select, .form-group textarea {
             width: 100%;
-            padding: 10px 12px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
+            padding: 11px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
             font-size: 14px;
             outline: none;
+            transition: border-color 0.2s;
         }
 
         .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
@@ -434,12 +537,12 @@
             background: var(--primary);
             color: white;
             border: none;
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 16px;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 15px;
             font-weight: 600;
             cursor: pointer;
-            margin-top: 8px;
+            margin-top: 6px;
             transition: 0.2s;
         }
 
@@ -447,12 +550,11 @@
             background: var(--primary-hover);
         }
 
-        /* Detal Modalı Düymələr */
         .detail-img {
             width: 100%;
             height: 250px;
             object-fit: cover;
-            border-radius: 8px;
+            border-radius: 12px;
             margin-bottom: 15px;
         }
 
@@ -475,8 +577,8 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 12px 14px;
-            border-radius: 8px;
+            padding: 13px 14px;
+            border-radius: 10px;
             text-decoration: none;
             font-weight: 600;
             font-size: 15px;
@@ -486,12 +588,12 @@
         }
 
         .detail-phone {
-            background: #25d366;
+            background: #22c55e;
             color: white;
         }
 
         .detail-phone:hover {
-            background: #20bd5a;
+            background: #16a34a;
         }
 
         .detail-order-btn {
@@ -503,14 +605,13 @@
             background: var(--primary-hover);
         }
 
-        /* Sifariş xülasə qutusu */
         .order-summary-box {
             display: flex;
             align-items: center;
             gap: 12px;
-            background: #f6f7fa;
+            background: #f4f6f9;
             padding: 12px;
-            border-radius: 8px;
+            border-radius: 10px;
             margin-bottom: 16px;
             border: 1px solid var(--border);
         }
@@ -518,24 +619,150 @@
         .order-summary-box img {
             width: 60px;
             height: 60px;
-            border-radius: 6px;
+            border-radius: 8px;
             object-fit: cover;
         }
 
         footer {
             background: var(--white);
             border-top: 1px solid var(--border);
-            padding: 25px 0;
+            padding: 25px 16px;
             text-align: center;
             color: var(--text-gray);
             font-size: 13px;
         }
 
-        @media (max-width: 768px) {
-            .search-box {
-                order: 3;
+        /* =========================================
+           MOBİL VƏ PLANŞET RESPONSİVLİK
+           ========================================= */
+        @media (max-width: 900px) {
+            .categories-section .container {
+                padding: 0;
                 max-width: 100%;
+            }
+            .categories-marquee {
+                mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+                -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+            }
+            .categories-grid {
+                display: flex;
+                width: max-content;
+                gap: 12px;
+                padding: 2px 0;
+            }
+            .cat-card,
+            .cat-card.clone {
+                display: flex;
+                width: 112px;
+                flex-shrink: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 10px 0 12px;
+            }
+            .navbar {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                grid-template-areas:
+                    "logo add"
+                    "search search";
+                gap: 10px;
+                align-items: center;
+            }
+            .logo {
+                grid-area: logo;
+                font-size: 20px;
+                gap: 8px;
+            }
+            .logo-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 16px;
+            }
+            .add-btn {
+                grid-area: add;
+                padding: 9px 13px;
+                font-size: 13px;
+                border-radius: 10px;
+            }
+            .search-box {
+                grid-area: search;
                 width: 100%;
+                max-width: 100%;
+                min-width: 0;
+                height: 42px;
+                border-radius: 10px;
+            }
+            .search-box input {
+                padding: 0 10px;
+                font-size: 13.5px;
+            }
+            .search-box select {
+                padding: 0 7px;
+                font-size: 12px;
+                max-width: 106px;
+            }
+            .search-btn {
+                padding: 0 13px;
+                font-size: 14px;
+            }
+            .top-links {
+                gap: 10px;
+                font-size: 12px;
+            }
+            .top-links a.hide-mobile {
+                display: none;
+            }
+            .fav-header-link {
+                padding: 4px 10px;
+                font-size: 12px;
+            }
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .sort-select {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .container {
+                padding: 0 12px;
+            }
+            .ads-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .ad-img-wrap {
+                height: 145px;
+            }
+            .ad-body {
+                padding: 10px;
+            }
+            .ad-price {
+                font-size: 16px;
+            }
+            .ad-title {
+                font-size: 13px;
+            }
+            .ad-meta {
+                font-size: 11px;
+            }
+            .fav-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 14px;
+                top: 8px;
+                right: 8px;
+            }
+            .modal-content {
+                padding: 18px;
+            }
+            .detail-img {
+                height: 200px;
             }
             .detail-actions {
                 flex-direction: column;
@@ -545,83 +772,84 @@
 </head>
 <body>
 
-
-
-    <!-- Navbar (OPTİKA yazısı ilə) -->
+    <!-- Əsas Navbar -->
     <header>
         <div class="container navbar">
             <a href="#" class="logo" onclick="resetFilters()">
-                <i class="fa-solid fa-glasses"></i> OPTİKA
+                <div class="logo-icon"><i class="fa-solid fa-glasses"></i></div>
+                OPTİKA.az
             </a>
 
             <div class="search-box">
-                <input type="text" id="searchInput" placeholder="Eynək, brend və ya model axtar (məs: Ray-Ban)...">
+                <input type="text" id="searchInput" placeholder="Eynək, brend və ya model axtar...">
                 <select id="cityFilter">
-                    <option value="all">Bütün şəhərlər</option>
+                    <option value="all">Şəhər: Hamısı</option>
                     <option value="Bakı">Bakı</option>
                     <option value="Gəncə">Gəncə</option>
                     <option value="Sumqayıt">Sumqayıt</option>
                     <option value="Lənkəran">Lənkəran</option>
                     <option value="Masallı">Masallı</option>
                 </select>
-                <button class="search-btn" onclick="applyFilters()">
+                <button class="search-btn" onclick="applyFilters()" aria-label="Axtar">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </button>
             </div>
 
             <button class="add-btn" onclick="openAddModal()">
-                <i class="fa-solid fa-circle-plus"></i> Yeni elan
+                <i class="fa-solid fa-plus"></i> Yeni elan
             </button>
         </div>
     </header>
 
-        <!-- Üst Məlumat Zolağı -->
+    <!-- Üst Məlumat Zolağı -->
     <div class="top-bar">
         <div class="container top-bar-content">
             <div class="top-links">
-                <a href="#">Dəstək: (012) 555-00-00</a>
-                <a href="#">Yardım</a>
+                <a href="tel:+994125550000"><i class="fa-solid fa-headset"></i> (012) 555-00-00</a>
+                <a href="#" class="hide-mobile">Yardım</a>
                 <a href="#">Mağazalar</a>
             </div>
             <div>
-                <a href="#" id="showFavoritesBtn" style="color: #212c3a; text-decoration: none; font-weight: 600;">
+                <a href="#" id="showFavoritesBtn" class="fav-header-link">
                     <i class="fa-solid fa-heart" style="color: #ff2a55;"></i> Seçilmişlər (<span id="favCount">0</span>)
                 </a>
             </div>
         </div>
     </div>
 
-    <!-- Kateqoriyalar -->
+    <!-- Kateqoriyalar (Mobildə soldan sağa sonsuz dövr + əllə sürüşdürmə + klik/toxunuşda 4 san dayanma) -->
     <section class="categories-section">
         <div class="container">
-            <div class="categories-grid">
-                <div class="cat-card active" data-cat="all" onclick="selectCategory('all', this)">
-                    <div class="cat-icon"><i class="fa-solid fa-border-all"></i></div>
-                    <span class="cat-name">Bütün elanlar</span>
-                </div>
-                <div class="cat-card" data-cat="Gün eynəkləri" onclick="selectCategory('Gün eynəkləri', this)">
-                    <div class="cat-icon"><i class="fa-solid fa-sun"></i></div>
-                    <span class="cat-name">Gün eynəkləri</span>
-                </div>
-                <div class="cat-card" data-cat="Optik çərçivələr" onclick="selectCategory('Optik çərçivələr', this)">
-                    <div class="cat-icon"><i class="fa-solid fa-glasses"></i></div>
-                    <span class="cat-name">Optik çərçivələr</span>
-                </div>
-                <div class="cat-card" data-cat="Kontakt linzalar" onclick="selectCategory('Kontakt linzalar', this)">
-                    <div class="cat-icon"><i class="fa-solid fa-eye"></i></div>
-                    <span class="cat-name">Kontakt linzalar</span>
-                </div>
-                <div class="cat-card" data-cat="Kompüter eynəkləri" onclick="selectCategory('Kompüter eynəkləri', this)">
-                    <div class="cat-icon"><i class="fa-solid fa-desktop"></i></div>
-                    <span class="cat-name">Kompüter eynəkləri</span>
-                </div>
-                <div class="cat-card" data-cat="Uşaq eynəkləri" onclick="selectCategory('Uşaq eynəkləri', this)">
-                    <div class="cat-icon"><i class="fa-solid fa-child"></i></div>
-                    <span class="cat-name">Uşaq eynəkləri</span>
-                </div>
-                <div class="cat-card" data-cat="Aksesuarlar" onclick="selectCategory('Aksesuarlar', this)">
-                    <div class="cat-icon"><i class="fa-solid fa-box-open"></i></div>
-                    <span class="cat-name">Qablar və Spreylər</span>
+            <div class="categories-marquee" id="categoriesMarquee">
+                <div class="categories-grid" id="categoriesTrack">
+                    <div class="cat-card active" data-cat="all" onclick="selectCategory('all')">
+                        <div class="cat-icon"><i class="fa-solid fa-border-all"></i></div>
+                        <span class="cat-name">Bütün elanlar</span>
+                    </div>
+                    <div class="cat-card" data-cat="Gün eynəkləri" onclick="selectCategory('Gün eynəkləri')">
+                        <div class="cat-icon"><i class="fa-solid fa-sun"></i></div>
+                        <span class="cat-name">Gün eynəkləri</span>
+                    </div>
+                    <div class="cat-card" data-cat="Optik çərçivələr" onclick="selectCategory('Optik çərçivələr')">
+                        <div class="cat-icon"><i class="fa-solid fa-glasses"></i></div>
+                        <span class="cat-name">Optik çərçivələr</span>
+                    </div>
+                    <div class="cat-card" data-cat="Kontakt linzalar" onclick="selectCategory('Kontakt linzalar')">
+                        <div class="cat-icon"><i class="fa-solid fa-eye"></i></div>
+                        <span class="cat-name">Kontakt linzalar</span>
+                    </div>
+                    <div class="cat-card" data-cat="Kompüter eynəkləri" onclick="selectCategory('Kompüter eynəkləri')">
+                        <div class="cat-icon"><i class="fa-solid fa-desktop"></i></div>
+                        <span class="cat-name">Kompüter eynəkləri</span>
+                    </div>
+                    <div class="cat-card" data-cat="Uşaq eynəkləri" onclick="selectCategory('Uşaq eynəkləri')">
+                        <div class="cat-icon"><i class="fa-solid fa-child"></i></div>
+                        <span class="cat-name">Uşaq eynəkləri</span>
+                    </div>
+                    <div class="cat-card" data-cat="Aksesuarlar" onclick="selectCategory('Aksesuarlar')">
+                        <div class="cat-icon"><i class="fa-solid fa-box-open"></i></div>
+                        <span class="cat-name">Qablar və Spreylər</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -738,12 +966,11 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 OPTİKA — Azərbaycanda Eynək və Optik Məhsulların Alqı-Satqı Platforması.</p>
+            <p>&copy; 2026 OPTİKA.az — Azərbaycanda Eynək və Optik Məhsulların Alqı-Satqı Platforması.</p>
         </div>
     </footer>
 
     <script>
-        // Başlanğıc nümunə elanlar
         const defaultAds = [
             {
                 id: 1,
@@ -849,16 +1076,179 @@
         let showingOnlyFavs = false;
         let selectedAdForOrder = null;
 
+        // Kateqoriya sonsuz dövr + əllə sürüşdürmə + 4 san dayanma dəyişənləri
+        let categoryPauseTimer = null;
+        let isDraggingCategory = false;
+        let hasDraggedCategory = false;
+        let dragStartX = 0;
+        let currentTranslateX = 0;
+        let halfTrackWidth = 0;
+        let lastFrameTime = null;
+        const autoScrollSpeed = 38; // px / saniyə (soldan sağa)
+
         const adsContainer = document.getElementById('adsContainer');
         const favCountEl = document.getElementById('favCount');
 
-        // Elanları ekrana çıxaran funksiya
+        function isMobileCategoryMode() {
+            return window.innerWidth <= 900;
+        }
+
+        function updateTrackBounds() {
+            const track = document.getElementById('categoriesTrack');
+            if (!track) return;
+            halfTrackWidth = track.scrollWidth / 2;
+            if (halfTrackWidth > 0 && currentTranslateX === 0 && isMobileCategoryMode()) {
+                currentTranslateX = -halfTrackWidth;
+                applyCategoryTransform();
+            }
+        }
+
+        function applyCategoryTransform() {
+            const track = document.getElementById('categoriesTrack');
+            if (!track) return;
+
+            if (!isMobileCategoryMode()) {
+                track.style.transform = '';
+                return;
+            }
+
+            if (halfTrackWidth > 0) {
+                while (currentTranslateX > 0) {
+                    currentTranslateX -= halfTrackWidth;
+                }
+                while (currentTranslateX < -halfTrackWidth) {
+                    currentTranslateX += halfTrackWidth;
+                }
+            }
+            track.style.transform = `translate3d(${currentTranslateX}px, 0, 0)`;
+        }
+
+        function pauseCategoriesFor4Seconds() {
+            clearTimeout(categoryPauseTimer);
+            categoryPauseTimer = setTimeout(() => {
+                lastFrameTime = performance.now();
+            }, 4000);
+        }
+
+        function isCategoryPaused() {
+            return isDraggingCategory || categoryPauseTimer !== null;
+        }
+
+        // 4 saniyəlik taymer bitəndə aktiv saymaq üçün köməkçi idarə
+        function startFourSecondPause() {
+            const track = document.getElementById('categoriesTrack');
+            track.dataset.pausedUntil = String(Date.now() + 4000);
+        }
+
+        function isPausedByTimer() {
+            const track = document.getElementById('categoriesTrack');
+            const until = Number(track.dataset.pausedUntil || 0);
+            return Date.now() < until;
+        }
+
+        function initInfiniteCategories() {
+            const marquee = document.getElementById('categoriesMarquee');
+            const track = document.getElementById('categoriesTrack');
+            const originalCards = Array.from(track.querySelectorAll('.cat-card:not(.clone)'));
+
+            originalCards.forEach(card => {
+                const clone = card.cloneNode(true);
+                clone.classList.add('clone');
+                track.appendChild(clone);
+            });
+
+            updateTrackBounds();
+            window.addEventListener('resize', () => {
+                updateTrackBounds();
+                applyCategoryTransform();
+            });
+
+            // Toxunuşla (mobil) və siçanla sola-sağa sürüşdürmə
+            const onDragStart = (clientX) => {
+                updateTrackBounds();
+                isDraggingCategory = true;
+                hasDraggedCategory = false;
+                dragStartX = clientX;
+                track.dataset.pausedUntil = '0';
+            };
+
+            const onDragMove = (clientX) => {
+                if (!isDraggingCategory || !isMobileCategoryMode()) return;
+                const deltaX = clientX - dragStartX;
+                if (Math.abs(deltaX) > 4) {
+                    hasDraggedCategory = true;
+                }
+                dragStartX = clientX;
+                currentTranslateX += deltaX;
+                applyCategoryTransform();
+            };
+
+            const onDragEnd = () => {
+                if (!isDraggingCategory) return;
+                isDraggingCategory = false;
+                // Sürüşdürmə bitəndən sonra da 4 saniyə dayansın
+                startFourSecondPause();
+                setTimeout(() => {
+                    hasDraggedCategory = false;
+                }, 50);
+            };
+
+            marquee.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    onDragStart(e.touches[0].clientX);
+                }
+            }, { passive: true });
+
+            marquee.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1) {
+                    onDragMove(e.touches[0].clientX);
+                }
+            }, { passive: true });
+
+            marquee.addEventListener('touchend', onDragEnd);
+            marquee.addEventListener('touchcancel', onDragEnd);
+
+            marquee.addEventListener('mousedown', (e) => {
+                if (e.button === 0) {
+                    onDragStart(e.clientX);
+                }
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (isDraggingCategory) {
+                    onDragMove(e.clientX);
+                }
+            });
+
+            window.addEventListener('mouseup', onDragEnd);
+
+            // Soldan sağa sonsuz dövr loop-u
+            function animateLoop(now) {
+                if (lastFrameTime === null) {
+                    lastFrameTime = now;
+                }
+                const dt = (now - lastFrameTime) / 1000;
+                lastFrameTime = now;
+
+                if (isMobileCategoryMode() && !isDraggingCategory && !isPausedByTimer() && halfTrackWidth > 0) {
+                    currentTranslateX += autoScrollSpeed * dt;
+                    applyCategoryTransform();
+                } else if (!isMobileCategoryMode()) {
+                    track.style.transform = '';
+                }
+
+                requestAnimationFrame(animateLoop);
+            }
+
+            requestAnimationFrame(animateLoop);
+        }
+
         function renderAds(list) {
             adsContainer.innerHTML = '';
             favCountEl.textContent = favorites.length;
 
             if (list.length === 0) {
-                adsContainer.innerHTML = `<p style="grid-column: 1/-1; text-align:center; padding: 40px; color: #8d94ad;">Axtarışınıza uyğun elan tapılmadı.</p>`;
+                adsContainer.innerHTML = `<p style="grid-column: 1/-1; text-align:center; padding: 40px; color: #7c859d;">Axtarışınıza uyğun elan tapılmadı.</p>`;
                 return;
             }
 
@@ -886,17 +1276,18 @@
             });
         }
 
-        // Kateqoriya seçimi
-        function selectCategory(cat, el) {
+        function selectCategory(cat) {
+            if (hasDraggedCategory) return;
+            startFourSecondPause();
             showingOnlyFavs = false;
             currentCategory = cat;
-            document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
-            el.classList.add('active');
+            document.querySelectorAll('.cat-card').forEach(c => {
+                c.classList.toggle('active', c.dataset.cat === cat);
+            });
             document.getElementById('listHeading').textContent = cat === 'all' ? 'VIP VƏ SON ELANLAR' : cat.toUpperCase();
             applyFilters();
         }
 
-        // Axtarış, Şəhər və Sıralama filtrləri
         function applyFilters() {
             const query = document.getElementById('searchInput').value.toLowerCase().trim();
             const city = document.getElementById('cityFilter').value;
@@ -924,7 +1315,6 @@
         document.getElementById('searchInput').addEventListener('input', applyFilters);
         document.getElementById('cityFilter').addEventListener('change', applyFilters);
 
-        // Seçilmişlər
         function toggleFav(e, id) {
             e.stopPropagation();
             if (favorites.includes(id)) {
@@ -949,13 +1339,13 @@
             document.getElementById('searchInput').value = '';
             document.getElementById('cityFilter').value = 'all';
             document.getElementById('sortSelect').value = 'newest';
-            document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
-            document.querySelector('.cat-card[data-cat="all"]').classList.add('active');
+            document.querySelectorAll('.cat-card').forEach(c => {
+                c.classList.toggle('active', c.dataset.cat === 'all');
+            });
             document.getElementById('listHeading').textContent = 'VIP VƏ SON ELANLAR';
             applyFilters();
         }
 
-        // Modal açma/bağlama
         function openAddModal() {
             document.getElementById('addModal').classList.add('open');
         }
@@ -964,7 +1354,6 @@
             document.getElementById(id).classList.remove('open');
         }
 
-        // Yeni elan əlavə etmə
         document.getElementById('newAdForm').addEventListener('submit', function(e) {
             e.preventDefault();
             const defaultImg = "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=600&q=80";
@@ -990,7 +1379,6 @@
             resetFilters();
         });
 
-        // Elan detalları modalı (Zəng et + Sifariş et düymələri ilə)
         function openDetailModal(id) {
             const ad = ads.find(item => item.id === id);
             if (!ad) return;
@@ -1000,11 +1388,11 @@
                 <button class="close-modal" onclick="closeModal('detailModal')">&times;</button>
                 <img src="${ad.image}" class="detail-img" alt="${ad.title}">
                 <div class="detail-price">${ad.price} AZN</div>
-                <h2 style="margin-bottom: 8px;">${ad.title}</h2>
-                <p style="font-size: 13px; color: #8d94ad; margin-bottom: 14px;">
+                <h2 style="margin-bottom: 8px; padding-right: 0;">${ad.title}</h2>
+                <p style="font-size: 13px; color: #7c859d; margin-bottom: 14px;">
                     <i class="fa-solid fa-location-dot"></i> ${ad.city} &bull; ${ad.category} &bull; ${ad.date}
                 </p>
-                <p style="font-size: 15px; line-height: 1.5; color: #212c3a; background: #f6f7fa; padding: 12px; border-radius: 8px;">
+                <p style="font-size: 14.5px; line-height: 1.5; color: #1e2634; background: #f4f6f9; padding: 12px; border-radius: 10px;">
                     ${ad.desc}
                 </p>
                 <div class="detail-actions">
@@ -1019,7 +1407,6 @@
             document.getElementById('detailModal').classList.add('open');
         }
 
-        // Sifariş modalını aç
         function openOrderModal(id) {
             const ad = ads.find(item => item.id === id);
             if (!ad) return;
@@ -1030,14 +1417,13 @@
             document.getElementById('orderProductSummary').innerHTML = `
                 <img src="${ad.image}" alt="${ad.title}">
                 <div>
-                    <div style="font-weight: 700; font-size: 14px; color: #212c3a;">${ad.title}</div>
-                    <div style="font-weight: 800; font-size: 16px; color: #ff4f00; margin-top: 2px;">${ad.price} AZN</div>
+                    <div style="font-weight: 700; font-size: 14px; color: #1e2634;">${ad.title}</div>
+                    <div style="font-weight: 800; font-size: 16px; color: #ff5a1f; margin-top: 2px;">${ad.price} AZN</div>
                 </div>
             `;
             document.getElementById('orderModal').classList.add('open');
         }
 
-        // Sifariş formasının təsdiqlənməsi
         document.getElementById('orderForm').addEventListener('submit', function(e) {
             e.preventDefault();
             if (!selectedAdForOrder) return;
@@ -1049,10 +1435,9 @@
 
             alert(`Təşəkkürlər, ${name}!\n\n"${selectedAdForOrder.title}" (${selectedAdForOrder.price} AZN) üçün sifarişiniz qəbul edildi.\nSatıcı (${selectedAdForOrder.phone}) tezliklə sizinlə əlaqə saxlayacaq.`);
 
-            // İstəyə bağlı WhatsApp mesajı yaratmaq üçün nömrəni təmizləyirik
             const cleanSellerPhone = selectedAdForOrder.phone.replace(/[^0-9]/g, '');
             const waText = encodeURIComponent(
-                `Salam! OPTİKA saytından sifariş vermək istəyirəm:\n` +
+                `Salam! OPTİKA.az saytından sifariş vermək istəyirəm:\n` +
                 `Məhsul: ${selectedAdForOrder.title}\n` +
                 `Qiymət: ${selectedAdForOrder.price} AZN\n` +
                 `Ad: ${name}\n` +
@@ -1069,14 +1454,13 @@
             }
         });
 
-        // Kənara klikləyəndə modalı bağla
         window.onclick = function(event) {
             if (event.target.classList.contains('modal')) {
                 event.target.classList.remove('open');
             }
         }
 
-        // İlk yüklənmə
+        initInfiniteCategories();
         applyFilters();
     </script>
 </body>

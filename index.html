@@ -36,29 +36,11 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        html {
+        html, body {
             background: var(--header-gradient);
-            min-height: 100%;
-        }
-
-        body {
-            background-color: var(--bg-light);
             color: var(--text-dark);
-            min-height: 100vh;
+            min-height: 100%;
             overflow-x: hidden;
-        }
-
-        /* iOS Safari status bar (saat/batareya) arxasını da eyni gradientlə örtür */
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: env(safe-area-inset-top, 0px);
-            background: var(--header-gradient);
-            z-index: 101;
-            pointer-events: none;
         }
 
         .container {
@@ -70,7 +52,7 @@
         /* Əsas Navbar (Soldan sağa tünd narıncıdan açıq narıncıya keçid) */
         header {
             background: var(--header-gradient);
-            padding: calc(14px + env(safe-area-inset-top, 0px)) 0 14px;
+            padding: 12px 0;
             position: sticky;
             top: 0;
             z-index: 100;
@@ -330,12 +312,21 @@
             line-height: 1.25;
         }
 
+        /* Əsas məzmunun açıq fonu */
+        main.container {
+            background-color: transparent;
+        }
+
+        .page-body {
+            background-color: var(--bg-light);
+        }
+
         /* Filtrlər və Başlıq */
         .section-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin: 22px 0 16px;
+            padding: 22px 0 16px;
             gap: 12px;
         }
 
@@ -364,7 +355,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
             gap: 18px;
-            margin-bottom: 50px;
+            padding-bottom: 50px;
         }
 
         .ad-card {
@@ -686,7 +677,7 @@
 
         @media (max-width: 768px) {
             header {
-                padding: calc(10px + env(safe-area-inset-top, 0px)) 0 12px;
+                padding: 10px 0 12px;
             }
             .navbar {
                 display: grid;
@@ -827,75 +818,77 @@
         </div>
     </header>
 
-    <!-- Üst Məlumat Zolağı -->
-    <div class="top-bar">
-        <div class="container top-bar-content">
-            <div class="top-links">
-                <a href="tel:+994125550000"><i class="fa-solid fa-headset"></i> (012) 555-00-00</a>
-                <a href="#" class="hide-mobile">Yardım</a>
-                <a href="#">Mağazalar</a>
-            </div>
-            <div>
-                <a href="#" id="showFavoritesBtn" class="fav-header-link">
-                    <i class="fa-solid fa-heart" style="color: #ff2a55;"></i> Seçilmişlər (<span id="favCount">0</span>)
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Kateqoriyalar (Mobildə soldan sağa sonsuz dövr + əllə sürüşdürmə + klik/toxunuşda 4 san dayanma) -->
-    <section class="categories-section">
-        <div class="container">
-            <div class="categories-marquee" id="categoriesMarquee">
-                <div class="categories-grid" id="categoriesTrack">
-                    <div class="cat-card active" data-cat="all" onclick="selectCategory('all')">
-                        <div class="cat-icon"><i class="fa-solid fa-border-all"></i></div>
-                        <span class="cat-name">Bütün elanlar</span>
-                    </div>
-                    <div class="cat-card" data-cat="Gün eynəkləri" onclick="selectCategory('Gün eynəkləri')">
-                        <div class="cat-icon"><i class="fa-solid fa-sun"></i></div>
-                        <span class="cat-name">Gün eynəkləri</span>
-                    </div>
-                    <div class="cat-card" data-cat="Optik çərçivələr" onclick="selectCategory('Optik çərçivələr')">
-                        <div class="cat-icon"><i class="fa-solid fa-glasses"></i></div>
-                        <span class="cat-name">Optik çərçivələr</span>
-                    </div>
-                    <div class="cat-card" data-cat="Kontakt linzalar" onclick="selectCategory('Kontakt linzalar')">
-                        <div class="cat-icon"><i class="fa-solid fa-eye"></i></div>
-                        <span class="cat-name">Kontakt linzalar</span>
-                    </div>
-                    <div class="cat-card" data-cat="Kompüter eynəkləri" onclick="selectCategory('Kompüter eynəkləri')">
-                        <div class="cat-icon"><i class="fa-solid fa-desktop"></i></div>
-                        <span class="cat-name">Kompüter eynəkləri</span>
-                    </div>
-                    <div class="cat-card" data-cat="Uşaq eynəkləri" onclick="selectCategory('Uşaq eynəkləri')">
-                        <div class="cat-icon"><i class="fa-solid fa-child"></i></div>
-                        <span class="cat-name">Uşaq eynəkləri</span>
-                    </div>
-                    <div class="cat-card" data-cat="Aksesuarlar" onclick="selectCategory('Aksesuarlar')">
-                        <div class="cat-icon"><i class="fa-solid fa-box-open"></i></div>
-                        <span class="cat-name">Qablar və Spreylər</span>
-                    </div>
+    <div class="page-body">
+        <!-- Üst Məlumat Zolağı -->
+        <div class="top-bar">
+            <div class="container top-bar-content">
+                <div class="top-links">
+                    <a href="tel:+994125550000"><i class="fa-solid fa-headset"></i> (012) 555-00-00</a>
+                    <a href="#" class="hide-mobile">Yardım</a>
+                    <a href="#">Mağazalar</a>
+                </div>
+                <div>
+                    <a href="#" id="showFavoritesBtn" class="fav-header-link">
+                        <i class="fa-solid fa-heart" style="color: #ff2a55;"></i> Seçilmişlər (<span id="favCount">0</span>)
+                    </a>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- Əsas Elanlar Bölməsi -->
-    <main class="container">
-        <div class="section-header">
-            <h1 class="section-title" id="listHeading">VIP VƏ SON ELANLAR</h1>
-            <select class="sort-select" id="sortSelect" onchange="applyFilters()">
-                <option value="newest">Tarixə görə (Əvvəlcə yeni)</option>
-                <option value="price-asc">Əvvəlcə ucuz</option>
-                <option value="price-desc">Əvvəlcə bahalı</option>
-            </select>
-        </div>
+        <!-- Kateqoriyalar (Mobildə soldan sağa sonsuz dövr + əllə sürüşdürmə + klik/toxunuşda 4 san dayanma) -->
+        <section class="categories-section">
+            <div class="container">
+                <div class="categories-marquee" id="categoriesMarquee">
+                    <div class="categories-grid" id="categoriesTrack">
+                        <div class="cat-card active" data-cat="all" onclick="selectCategory('all')">
+                            <div class="cat-icon"><i class="fa-solid fa-border-all"></i></div>
+                            <span class="cat-name">Bütün elanlar</span>
+                        </div>
+                        <div class="cat-card" data-cat="Gün eynəkləri" onclick="selectCategory('Gün eynəkləri')">
+                            <div class="cat-icon"><i class="fa-solid fa-sun"></i></div>
+                            <span class="cat-name">Gün eynəkləri</span>
+                        </div>
+                        <div class="cat-card" data-cat="Optik çərçivələr" onclick="selectCategory('Optik çərçivələr')">
+                            <div class="cat-icon"><i class="fa-solid fa-glasses"></i></div>
+                            <span class="cat-name">Optik çərçivələr</span>
+                        </div>
+                        <div class="cat-card" data-cat="Kontakt linzalar" onclick="selectCategory('Kontakt linzalar')">
+                            <div class="cat-icon"><i class="fa-solid fa-eye"></i></div>
+                            <span class="cat-name">Kontakt linzalar</span>
+                        </div>
+                        <div class="cat-card" data-cat="Kompüter eynəkləri" onclick="selectCategory('Kompüter eynəkləri')">
+                            <div class="cat-icon"><i class="fa-solid fa-desktop"></i></div>
+                            <span class="cat-name">Kompüter eynəkləri</span>
+                        </div>
+                        <div class="cat-card" data-cat="Uşaq eynəkləri" onclick="selectCategory('Uşaq eynəkləri')">
+                            <div class="cat-icon"><i class="fa-solid fa-child"></i></div>
+                            <span class="cat-name">Uşaq eynəkləri</span>
+                        </div>
+                        <div class="cat-card" data-cat="Aksesuarlar" onclick="selectCategory('Aksesuarlar')">
+                            <div class="cat-icon"><i class="fa-solid fa-box-open"></i></div>
+                            <span class="cat-name">Qablar və Spreylər</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        <div class="ads-grid" id="adsContainer">
-            <!-- Elanlar JavaScript vasitəsilə bura yüklənəcək -->
-        </div>
-    </main>
+        <!-- Əsas Elanlar Bölməsi -->
+        <main class="container">
+            <div class="section-header">
+                <h1 class="section-title" id="listHeading">VIP VƏ SON ELANLAR</h1>
+                <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+                    <option value="newest">Tarixə görə (Əvvəlcə yeni)</option>
+                    <option value="price-asc">Əvvəlcə ucuz</option>
+                    <option value="price-desc">Əvvəlcə bahalı</option>
+                </select>
+            </div>
+
+            <div class="ads-grid" id="adsContainer">
+                <!-- Elanlar JavaScript vasitəsilə bura yüklənəcək -->
+            </div>
+        </main>
+    </div>
 
     <!-- Yeni Elan Yerləşdirmə Modalı -->
     <div class="modal" id="addModal">
@@ -1102,7 +1095,6 @@
         let showingOnlyFavs = false;
         let selectedAdForOrder = null;
 
-        // Kateqoriya sonsuz dövr + əllə sürüşdürmə + 4 san dayanma dəyişənləri
         let categoryPauseTimer = null;
         let isDraggingCategory = false;
         let hasDraggedCategory = false;
@@ -1110,7 +1102,7 @@
         let currentTranslateX = 0;
         let halfTrackWidth = 0;
         let lastFrameTime = null;
-        const autoScrollSpeed = 38; // px / saniyə (soldan sağa)
+        const autoScrollSpeed = 38;
 
         const adsContainer = document.getElementById('adsContainer');
         const favCountEl = document.getElementById('favCount');

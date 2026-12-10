@@ -6,7 +6,7 @@
     <title>OPTİKA.az — Eynək və Linza Elanları</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <meta name="theme-color" content="#ff4500">
+    <meta name="theme-color" content="#ff551a">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -36,11 +36,29 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        html, body {
+        html {
             background: var(--header-gradient);
-            color: var(--text-dark);
+            background-attachment: fixed;
             min-height: 100%;
+        }
+
+        body {
+            background: transparent;
+            color: var(--text-dark);
+            min-height: 100vh;
             overflow-x: hidden;
+        }
+
+        /* Status bar (saat və batareya) sahəsini soldan sağa gradientlə örtən sabit qat */
+        .status-bar-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: env(safe-area-inset-top, 47px);
+            background: var(--header-gradient);
+            z-index: 9999;
+            pointer-events: none;
         }
 
         .container {
@@ -52,7 +70,8 @@
         /* Əsas Navbar (Soldan sağa tünd narıncıdan açıq narıncıya keçid) */
         header {
             background: var(--header-gradient);
-            padding: 12px 0;
+            padding: calc(12px + env(safe-area-inset-top, 0px)) 0 12px;
+            margin-top: calc(-1 * env(safe-area-inset-top, 0px));
             position: sticky;
             top: 0;
             z-index: 100;
@@ -310,11 +329,6 @@
             font-weight: 600;
             color: var(--text-dark);
             line-height: 1.25;
-        }
-
-        /* Əsas məzmunun açıq fonu */
-        main.container {
-            background-color: transparent;
         }
 
         .page-body {
@@ -677,7 +691,8 @@
 
         @media (max-width: 768px) {
             header {
-                padding: 10px 0 12px;
+                padding: calc(10px + env(safe-area-inset-top, 0px)) 0 12px;
+                margin-top: calc(-1 * env(safe-area-inset-top, 0px));
             }
             .navbar {
                 display: grid;
@@ -788,6 +803,8 @@
     </style>
 </head>
 <body>
+
+    <div class="status-bar-gradient"></div>
 
     <!-- Əsas Navbar -->
     <header>
